@@ -1,0 +1,1 @@
+<Project Sdk="Microsoft.NET.Sdk"><ItemGroup><ProjectReference Include="../VoiceBridge.Abstractions/VoiceBridge.Abstractions.csproj" /><PackageReference Include="Microsoft.Data.Sqlite" Version="9.0.0" /></ItemGroup></Project>
