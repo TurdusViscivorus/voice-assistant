@@ -1,3 +1,4 @@
+using System.Globalization;
 using Microsoft.Data.Sqlite;
 using VoiceBridge.Abstractions;
 
@@ -25,7 +26,7 @@ public sealed class SqliteHistoryStore(string databasePath) : IHistoryStore
     {
         await InitializeAsync(cancellationToken); var result = new List<HistoryEntry>(); await using var c = new SqliteConnection(ConnectionString); await c.OpenAsync(cancellationToken);
         var cmd = c.CreateCommand(); cmd.CommandText = "SELECT Id,Timestamp,RecognizedText,Translation,TargetLanguage,ApplicationName FROM History WHERE $query = '' OR RecognizedText LIKE '%' || $query || '%' OR Translation LIKE '%' || $query || '%' ORDER BY Timestamp DESC"; cmd.Parameters.AddWithValue("$query", query ?? string.Empty);
-        await using var reader = await cmd.ExecuteReaderAsync(cancellationToken); while (await reader.ReadAsync(cancellationToken)) result.Add(new HistoryEntry(Guid.Parse(reader.GetString(0)), DateTimeOffset.Parse(reader.GetString(1)), reader.GetString(2), reader.GetString(3), (TranslationLanguage)reader.GetInt32(4), reader.IsDBNull(5) ? null : reader.GetString(5)));
+        await using var reader = await cmd.ExecuteReaderAsync(cancellationToken); while (await reader.ReadAsync(cancellationToken)) result.Add(new HistoryEntry(Guid.Parse(reader.GetString(0)), DateTimeOffset.Parse(reader.GetString(1), CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind), reader.GetString(2), reader.GetString(3), (TranslationLanguage)reader.GetInt32(4), reader.IsDBNull(5) ? null : reader.GetString(5)));
         return result;
     }
 }

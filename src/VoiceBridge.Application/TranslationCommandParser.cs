@@ -8,7 +8,7 @@ public sealed record ParsedUtterance(string Text, TranslationLanguage? Requested
 /// <summary>Extracts an optional, trailing spoken translation instruction without changing message punctuation.</summary>
 public static partial class TranslationCommandParser
 {
-    private static readonly IReadOnlyDictionary<string, TranslationLanguage> Languages = new Dictionary<string, TranslationLanguage>(StringComparer.OrdinalIgnoreCase)
+    private static readonly Dictionary<string, TranslationLanguage> Languages = new(StringComparer.OrdinalIgnoreCase)
     {
         ["english"] = TranslationLanguage.English, ["georgian"] = TranslationLanguage.Georgian,
         ["russian"] = TranslationLanguage.Russian, ["german"] = TranslationLanguage.German,
