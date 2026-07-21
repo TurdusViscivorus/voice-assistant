@@ -34,4 +34,4 @@ The installer creates a Start menu entry, provides optional desktop and startup 
 
 Register a concrete `ISpeechProvider` (Whisper, Faster Whisper, or whisper.cpp), `ITranslationProvider` (OpenAI, Azure OpenAI, Gemini, Claude, Ollama, LM Studio, or another local model), and `ITextInserter` (UI Automation with clipboard fallback) in the Windows composition root. Keep provider secrets in Windows Credential Manager/DPAPI, pass cancellation tokens end-to-end, and record only sanitized operational metrics.
 
-See the [step-by-step Windows installation guide](docs/INSTALLATION.md), [development guidance](docs/DEVELOPMENT.md), and the [administrator guide](docs/ADMINISTRATOR.md).
+
